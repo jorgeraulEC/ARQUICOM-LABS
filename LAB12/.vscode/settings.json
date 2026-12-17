@@ -1,0 +1,10 @@
+{
+    "files.exclude": {
+        "**/.gradle": true,
+        "**/.cxx": true,
+        "**/build": true
+    },
+    "cmake.configureOnOpen": false,
+    "editor.tabSize": 4,
+    "files.trimTrailingWhitespace": true
+}

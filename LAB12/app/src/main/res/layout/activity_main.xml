@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#07090D"
+    android:fitsSystemWindows="true">
+
+    <!-- PANTALLA PRINCIPAL: VISOR + TABS + DOCK -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- VISOR ÓPTICO PRINCIPAL (>= 65-70% de pantalla) -->
+        <FrameLayout
+            android:id="@+id/previewContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#05070A">
+
+            <ImageView android:id="@+id/mainImageView" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Vista Chroma Key" android:scaleType="fitCenter" />
+
+            <!-- Vista Triple simultánea -->
+            <LinearLayout
+                android:id="@+id/tripleContainer"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:paddingHorizontal="4dp" android:paddingTop="68dp" android:paddingBottom="38dp"
+                android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+                    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="2dp" android:background="#090D13">
+                        <ImageView android:id="@+id/tripleOriginalView" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Original" android:scaleType="fitCenter" />
+                        <TextView android:id="@+id/tagOrig" style="@style/HudTag" android:text="ORIG I(i,j)" />
+                    </FrameLayout>
+                    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:background="#090D13">
+                        <ImageView android:id="@+id/tripleMaskView" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Máscara" android:scaleType="fitCenter" />
+                        <TextView android:id="@+id/tagMask" style="@style/HudTag" android:text="MÁSC M/α" />
+                    </FrameLayout>
+                </LinearLayout>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.15" android:layout_marginTop="4dp" android:background="#090D13">
+                    <ImageView android:id="@+id/tripleProcessedView" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Procesada" android:scaleType="fitCenter" />
+                    <TextView android:id="@+id/tagProc" style="@style/HudTag" android:text="PROC O(i,j)" android:textColor="#38BDF8" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <com.arqui.chromakey.OpticalReticleView android:id="@+id/reticleView" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" />
+
+            <!-- HUD flotante superior -->
+            <LinearLayout
+                android:id="@+id/hudOverlay"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_gravity="top" android:layout_margin="8dp"
+                android:orientation="vertical" android:paddingHorizontal="10dp" android:paddingVertical="6dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <View android:id="@+id/hudDot" android:layout_width="7dp" android:layout_height="7dp" android:layout_marginEnd="6dp" />
+                    <TextView android:id="@+id/hudModeText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="monospace" android:maxLines="1" android:textColor="#38BDF8" android:textSize="11sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/hudResText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="1280×720" android:textColor="#F1F5F9" android:textSize="11sp" android:textStyle="bold" />
+                </LinearLayout>
+                <TextView android:id="@+id/hudTimingText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:fontFamily="monospace" android:text="ALGO: --.-- ms (--- aFPS) | REAL: --.- FPS" android:textColor="#F1F5F9" android:textSize="10.5sp" />
+                <TextView android:id="@+id/hudBreakdownText" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="ADQ: --.-- ms | ALGO: --.-- ms | VIZ: --.-- ms | TOT: --.-- ms" android:textColor="#94A3B8" android:textSize="9.5sp" />
+            </LinearLayout>
+
+            <!-- Barra inferior del visor: Color C0 + Fuente -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:gravity="center_vertical" android:orientation="horizontal" android:padding="8dp">
+                <LinearLayout android:id="@+id/hudColorBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp" android:paddingVertical="4dp">
+                    <View android:id="@+id/colorSwatchView" android:layout_width="12dp" android:layout_height="12dp" android:background="#00B140" />
+                    <TextView android:id="@+id/hudColorText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:fontFamily="monospace" android:textSize="10sp" android:textColor="#F1F5F9" />
+                </LinearLayout>
+                <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+                <TextView android:id="@+id/hudSourceBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:textColor="#38BDF8" android:textSize="10sp" android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- PANEL COMPACTO DE 3 PESTAÑAS -->
+        <LinearLayout
+            android:id="@+id/tabControlPanel"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp" android:layout_marginVertical="4dp"
+            android:orientation="vertical">
+
+            <LinearLayout android:id="@+id/tabBarRow" android:layout_width="match_parent" android:layout_height="34dp" android:orientation="horizontal" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2638BDF8" />
+
+            <!-- Pestaña 1: Chroma -->
+            <LinearLayout android:id="@+id/tabContentChroma" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+                <LinearLayout android:id="@+id/rowViewModes" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginTop="6dp" android:orientation="horizontal">
+                    <LinearLayout android:id="@+id/rowAlgoModes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.8" android:orientation="horizontal" />
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPresetGreen" android:layout_width="50dp" android:layout_height="match_parent" android:layout_marginStart="4dp" android:fontFamily="monospace" android:padding="0dp" android:text="Verde" android:textAllCaps="false" android:textColor="#F1F5F9" android:textSize="10sp" />
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPresetBlue" android:layout_width="46dp" android:layout_height="match_parent" android:layout_marginStart="4dp" android:fontFamily="monospace" android:padding="0dp" android:text="Azul" android:textAllCaps="false" android:textColor="#F1F5F9" android:textSize="10sp" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/binaryThresholdGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="vertical">
+                    <TextView android:id="@+id/tvThresholdBinary" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="UMBRAL T = 085   (T² = 7225)" android:textColor="#38BDF8" android:textSize="10.5sp" />
+                    <com.arqui.chromakey.RulerSeekBar android:id="@+id/seekThresholdBinary" android:layout_width="match_parent" android:layout_height="28dp" android:max="442" android:progress="85" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/gradualThresholdGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="vertical" android:visibility="gone">
+                    <TextView android:id="@+id/tvThreshold1" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="T₁ = 060  (T₁² = 3600)" android:textColor="#38BDF8" android:textSize="10sp" />
+                    <com.arqui.chromakey.RulerSeekBar android:id="@+id/seekThreshold1" android:layout_width="match_parent" android:layout_height="24dp" android:max="441" android:progress="60" />
+                    <TextView android:id="@+id/tvThreshold2" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="T₂ = 120  (T₂² = 14400)" android:textColor="#38BDF8" android:textSize="10sp" />
+                    <com.arqui.chromakey.RulerSeekBar android:id="@+id/seekThreshold2" android:layout_width="match_parent" android:layout_height="24dp" android:max="442" android:progress="120" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Pestaña 2: Motor SIMD / Hilos -->
+            <LinearLayout android:id="@+id/tabContentEngine" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp" android:visibility="gone">
+                <TextView android:id="@+id/tvSimdBackendTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:textColor="#38BDF8" android:textSize="10.5sp" android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchSimd" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:checked="true" android:fontFamily="monospace" android:text="SIMD NEON" android:textColor="#F1F5F9" android:textSize="11sp" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchMultithreading" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:layout_marginStart="8dp" android:checked="true" android:fontFamily="monospace" android:text="Multihilo" android:textColor="#F1F5F9" android:textSize="11sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/tvThreadsLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:fontFamily="monospace" android:text="HILOS:" android:textColor="#94A3B8" android:textSize="10.5sp" />
+                    <LinearLayout android:id="@+id/rowThreads" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="horizontal" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvEngineModeSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:fontFamily="monospace" android:textColor="#94A3B8" android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Pestaña 3: Cámara -->
+            <LinearLayout android:id="@+id/tabContentCamera" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="RESOLUCIÓN DE PROCESAMIENTO" android:textColor="#94A3B8" android:textSize="10sp" />
+                <LinearLayout android:id="@+id/rowResolutions" android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="4dp" android:orientation="horizontal" />
+                <LinearLayout android:id="@+id/rowCameraActions" android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="8dp" android:orientation="horizontal" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- DOCK INFERIOR -->
+        <LinearLayout
+            android:id="@+id/dockContainer"
+            android:layout_width="match_parent" android:layout_height="72dp"
+            android:background="#07090D" android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingHorizontal="12dp" android:paddingVertical="6dp">
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPickBackground" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:fontFamily="monospace" android:text="Fondo" android:textAllCaps="false" android:textColor="#F1F5F9" android:textSize="12sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/btnSaveImages" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginHorizontal="16dp" android:clickable="true" android:contentDescription="Guardar 3 imágenes" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:fontFamily="monospace" android:gravity="center" android:lineSpacingExtra="-1dp" android:text="Guardar\n(3)" android:textColor="#F1F5F9" android:textSize="9sp" android:textStyle="bold" />
+            </FrameLayout>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnOpenBenchmark" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:fontFamily="monospace" android:text="Benchmark" android:textAllCaps="false" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- OVERLAY DE BENCHMARK -->
+    <LinearLayout
+        android:id="@+id/benchmarkOverlay"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#07090D" android:clickable="true" android:focusable="true"
+        android:orientation="vertical" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:background="#10151E" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnBenchBack" android:layout_width="wrap_content" android:layout_height="32dp" android:fontFamily="monospace" android:paddingHorizontal="10dp" android:text="← Volver" android:textAllCaps="false" android:textColor="#38BDF8" android:textSize="11sp" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:fontFamily="monospace" android:text="BENCHMARK LAB 12 • C++" android:textColor="#38BDF8" android:textSize="13sp" android:textStyle="bold" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#4038BDF8" />
+
+        <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                <LinearLayout android:id="@+id/benchPanelInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="vertical" android:padding="10dp">
+                    <TextView android:id="@+id/tvBenchmarkDeviceInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:textColor="#F1F5F9" android:textSize="11sp" />
+                    <TextView android:id="@+id/tvPipelineSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="monospace" android:textColor="#94A3B8" android:textSize="10.5sp" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/benchPanelCtrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="vertical" android:padding="10dp">
+                    <CheckBox android:id="@+id/cbBothAlgorithms" android:layout_width="match_parent" android:layout_height="wrap_content" android:buttonTint="#38BDF8" android:checked="true" android:fontFamily="monospace" android:text="Evaluar ambos algoritmos (Binario y Gradual)" android:textColor="#F1F5F9" android:textSize="11sp" />
+                    <CheckBox android:id="@+id/cbUseLiveFrame" android:layout_width="match_parent" android:layout_height="wrap_content" android:buttonTint="#38BDF8" android:checked="true" android:fontFamily="monospace" android:text="Usar cuadro actual de cámara y fondo" android:textColor="#F1F5F9" android:textSize="11sp" />
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnRunSuite" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="6dp" android:fontFamily="monospace" android:text="Ejecutar Evaluación C++" android:textAllCaps="false" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
+                    <ProgressBar android:id="@+id/progressBenchmark" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:indeterminate="true" android:indeterminateTint="#38BDF8" android:visibility="gone" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnExportFiles" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:enabled="false" android:fontFamily="monospace" android:text="Exportar CSV/MD" android:textAllCaps="false" android:textColor="#F1F5F9" android:textSize="11sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnCopyReport" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:enabled="false" android:fontFamily="monospace" android:text="Copiar Reporte" android:textAllCaps="false" android:textColor="#F1F5F9" android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginBottom="6dp" android:orientation="horizontal">
+                    <LinearLayout android:id="@+id/rowChartRes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.5" android:layout_marginEnd="6dp" android:orientation="horizontal" />
+                    <LinearLayout android:id="@+id/rowChartAlgo" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="horizontal" />
+                </LinearLayout>
+
+                <com.arqui.chromakey.BenchmarkChartView android:id="@+id/benchmarkChartView" android:layout_width="match_parent" android:layout_height="256dp" android:layout_marginBottom="8dp" />
+
+                <HorizontalScrollView android:id="@+id/benchPanelTable" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp">
+                    <TextView android:id="@+id/tvBenchmarkTable" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:lineSpacingExtra="2dp" android:text="Presiona 'Ejecutar Evaluación C++' para medir los 4 modos." android:textColor="#F1F5F9" android:textSize="10.5sp" />
+                </HorizontalScrollView>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

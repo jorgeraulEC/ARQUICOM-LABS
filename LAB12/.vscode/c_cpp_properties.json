@@ -1,0 +1,40 @@
+{
+    "configurations": [
+        {
+            "name": "Android ARM64 (NEON)",
+            "includePath": [
+                "${workspaceFolder}/app/src/main/cpp/**"
+            ],
+            "compilerPath": "/home/jorge/Android/Sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++",
+            "compilerArgs": [
+                "--target=aarch64-none-linux-android24",
+                "--sysroot=/home/jorge/Android/Sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+                "-DANDROID"
+            ],
+            "forcedInclude": [
+                "${workspaceFolder}/.vscode/ndk_intellisense.h"
+            ],
+            "compileCommands": "${workspaceFolder}/.vscode/compile_commands.json",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-clang-arm64"
+        },
+        {
+            "name": "Linux Host Standalone (SSE4.1)",
+            "includePath": [
+                "${workspaceFolder}/app/src/main/cpp/**"
+            ],
+            "defines": [
+                "CHROMA_STANDALONE_MAIN"
+            ],
+            "compilerPath": "/usr/bin/g++",
+            "compilerArgs": [
+                "-msse4.1"
+            ],
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}
